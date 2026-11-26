@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f8ff" />
+    <meta
+      name="description"
+      content="Skycast — a clear, friendly forecast for wherever you are."
+    />
+    <title>Skycast — Your weather, at a glance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Skycast home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M25.8 27.1H13.4a7 7 0 1 1 2.4-13.6A9.1 9.1 0 0 1 33 17.1a5.1 5.1 0 0 1-7.2 10Z" fill="currentColor" />
+              <path d="M12.1 8.6 14 5.4M6.7 14.7l-3.3-.9m8.8 3.5a5.3 5.3 0 0 1 9.3-2.7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span>skycast<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> Your daily weather, simplified</div>
+        <div class="unit-switch" aria-label="Temperature units">
+          <button class="unit-button active" type="button" data-unit="c" aria-pressed="true">°C</button>
+          <span class="unit-divider">/</span>
+          <button class="unit-button" type="button" data-unit="f" aria-pressed="false">°F</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro-row">
+          <div>
+            <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+            <h1>A little more <span>sunshine</span> in your day.</h1>
+          </div>
+          <form class="search-form" id="search-form" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8" />
+              <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <input id="city-search" type="search" placeholder="Search any city..." autocomplete="off" aria-label="Search for a city" />
+            <button class="location-button" id="location-button" type="button" aria-label="Use my current location" title="Use my current location">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.7" />
+                <path d="M12 2.8v2.1m0 14.2v2.1m9.2-9.2h-2.1M4.9 12H2.8m15.7-6.5-1.5 1.5M7 17l-1.5 1.5M18.5 18.5 17 17M7 7 5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button class="search-button" type="submit">Search</button>
+          </form>
+        </section>
+
+        <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+
+        <section class="weather-layout" aria-label="Weather forecast">
+          <article class="current-card">
+            <div class="current-topline">
+              <div>
+                <p class="card-label">CURRENT WEATHER</p>
+                <h2 id="city-name">Loading...</h2>
+                <p class="date-line" id="current-date">Getting the latest forecast</p>
+              </div>
+              <span class="condition-pill"><span class="live-dot"></span> Live</span>
+            </div>
+
+            <div class="current-weather">
+              <div class="temperature-block">
+                <span class="weather-emoji" id="current-icon" aria-hidden="true">☀️</span>
+                <div>
+                  <p class="temperature" id="current-temperature">--<span>°</span></p>
+                  <p class="condition-text" id="current-condition">Loading weather...</p>
+                </div>
+              </div>
+              <div class="high-low">
+                <span class="high-low-icon" aria-hidden="true">↗</span>
+                <span>H:<strong id="today-high">--°</strong></span>
+                <span class="high-low-separator">·</span>
+                <span class="low-icon" aria-hidden="true">↘</span>
+                <span>L:<strong id="today-low">--°</strong></span>
+              </div>
+            </div>
+
+            <div class="sunshine-note">
+              <span class="sunshine-icon" aria-hidden="true">✦</span>
+              <span id="weather-tip">A fresh forecast is on its way.</span>
+            </div>
+
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="detail-icon humidity-icon" aria-hidden="true">◉</span>
+                <div><p>Humidity</p><strong id="humidity">--%</strong></div>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon wind-icon" aria-hidden="true">≋</span>
+                <div><p>Wind speed</p><strong id="wind-speed">-- km/h</strong></div>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon feels-icon" aria-hidden="true">◌</span>
+                <div><p>Feels like</p><strong id="feels-like">--°</strong></div>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon visibility-icon" aria-hidden="true">◎</span>
+                <div><p>Visibility</p><strong id="visibility">-- km</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="forecast-card hourly-card">
+            <div class="section-heading">
+              <div><p class="card-label">PLAN YOUR DAY</p><h2>Hourly forecast</h2></div>
+              <span class="heading-icon" aria-hidden="true">◷</span>
+            </div>
+            <div class="hourly-list" id="hourly-forecast" aria-label="Hourly forecast"></div>
+          </article>
+
+          <article class="forecast-card weekly-card">
+            <div class="section-heading">
+              <div><p class="card-label">THE WEEK AHEAD</p><h2>7-day forecast</h2></div>
+              <span class="heading-icon" aria-hidden="true">▤</span>
+            </div>
+            <div class="daily-list" id="daily-forecast" aria-label="7-day forecast"></div>
+          </article>
+        </section>
+      </main>
+
+      <footer>
+        <span class="footer-brand">skycast<span class="brand-period">.</span></span>
+        <span>Made for brighter days.</span>
+        <span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span>
+      </footer>
+    </div>
+  </body>
+</html>
